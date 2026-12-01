@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up - GasGuard SIM-GAS ROGM</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png?v=6">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <!-- Kolom Kiri: Maskot & Ilustrasi -->
+    <div class="auth-left">
+      <div class="auth-mascot-wrap">
+        <img src="images/avatar_log_in-removebg-preview.png" alt="Maskot GasGuard" class="auth-mascot">
+      </div>
+      <div class="auth-left-text">
+        <h2>Ayo Mulai Pemantauan Hemat Energi!</h2>
+        <p>Daftar akun GasGuard Anda untuk akses penuh dasbor efisiensi energi anda.</p>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Form Pendaftaran -->
+    <div class="auth-right">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <span class="logo-icon">💧</span>
+          <div>
+            <strong>Gas<span>Guard</span></strong>
+            <small>SIM-GAS ROGM • Sistem Informasi Metrologi</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-header">
+        <h3>Buat Akun GasGuard Baru</h3>
+        <p>Lengkapi data pengguna untuk mendapatkan akses akun operator.</p>
+      </div>
+
+      <form action="dashboard.html" method="GET" class="auth-form">
+        <div class="form-group">
+          <label for="fullname">Nama Lengkap Petugas</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text" id="fullname" name="fullname" placeholder="Masukkan nama lengkap Anda" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Alamat Email Resmi</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️</span>
+            <input type="email" id="email" name="email" placeholder="contoh: nama@rogn.co.id" required>
+          </div>
+        </div>
+
+        <!-- Buat Kata Sandi -->
+        <div class="form-group">
+          <label for="password">Buat Kata Sandi</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Minimal 8 karakter kombinasi" required>
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('password', this)">👁️</button>
+          </div>
+        </div>
+
+        <!-- Konfirmasi Kata Sandi -->
+        <div class="form-group">
+          <label for="password_confirm">Konfirmasi Kata Sandi</label>
+          <div class="input-wrap">
+            <span class="input-icon">🛡️</span>
+            <input type="password" id="password_confirm" name="password_confirm" placeholder="Ulangi kata sandi" required>
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('password_confirm', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="terms" required>
+          <label for="terms">Saya menyetujui <a href="#">Syarat & Ketentuan</a> serta <a href="#">Kebijakan Privasi</a>.</label>
+        </div>
+
+        <button type="submit" class="btn-auth-submit">
+          Daftar Sekarang &rarr;
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Sudah memiliki akun? <a href="login.html">Log In di Sini &rarr;</a></p>
+        <a href="index.html" class="back-home">&larr; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GasGuard - Solusi Pintar Pemantauan & Analisis Energi</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Font Google agar tipografi modern persis Figma -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png?v=6">
+</head>
+<body>
+
+  <!-- 1. NAVBAR / HEADER ATAS -->
+  <header class="navbar">
+    <div class="logo-area">
+      <span class="logo-icon">💧</span>
+      <div class="logo-text">
+        <strong>Gas<span>Guard</span></strong>
+        <small>Monitoring • Analitik • Energi Berkelanjutan</small>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-login-outline">Log In &rarr;</a>
+      <a href="register.html" class="btn-signup">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION UTAMA -->
+  <main class="hero-container">
+    <!-- Kolom Kiri: Teks & Tombol -->
+    <div class="hero-content">
+      <div class="badge-pill">
+        🌱 <span>Energi Lebih Efisien, Masa Depan Lebih Baik</span>
+      </div>
+
+      <h1 class="hero-title">
+        Solusi Pintar<br>
+        <span>Pemantauan & Analisis</span><br>
+        Energi Terpadu
+      </h1>
+
+      <p class="hero-desc">
+        Pantau kesehatan operasional lapangan dan efisiensi energi secara <em>real-time</em> bersama asisten digital GasGuard.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="register.html" class="btn-primary">
+          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          Mulai Sekarang &rarr;
+        </a>
+        <a href="login.html" class="btn-secondary">
+          Masuk ke Akun
+        </a>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Maskot -->
+    <div class="hero-image-wrap">
+      <!-- Pastikan file gambar ada di folder images/mascot-hero.png -->
+      <img src="images/images.dashboard.png" alt="Maskot GasGuard" class="mascot-img">
+    </div>
+  </main>
+
+  <!-- 3. KARTU FITUR BAWAH -->
+  <section class="features-section">
+    <div class="feature-card highlight">
+      <span class="feat-tag">FITUR UNGGULAN</span>
+      <h3>Semua yang Anda Butuhkan dalam Satu Platform</h3>
+      <p>GasGuard menghadirkan teknologi cerdas untuk membantu Anda memantau dan menganalisis operasional secara efisien.</p>
+    </div>
+
+     <div class="feature-card">
+      <div class="feat-icon">📊</div>
+      <h4>Monitoring Lapangan</h4>
+      <p>Pantau status operasional gas dan laju alir secara berkala tanpa hambatan.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feat-icon">⚡</div>
+      <h4>Analisis Energi MoM</h4>
+      <p>Bandingkan performa konsumsi dari bulan ke bulan dengan metrik terukur.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feat-icon">🛡️</div>
+      <h4>Keamanan Sistem</h4>
+      <p>Lindungi data dan operasional dengan pengawasan berlapis.</p>
+  </div>
+  </section>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const loginForm = document.querySelector('form');
+    if (!loginForm) return;
+
+    loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(loginForm);
+
+        try {
+            const response = await fetch('api_login.php', {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.status === 'success') {
+                // Simpan info user ke LocalStorage untuk tampilan UI
+                localStorage.setItem('user_name', result.data.username);
+                localStorage.setItem('user_role', result.data.role);
+
+                // Redirect ke Dashboard
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Gagal Login: ' + result.message);
+            }
+        } catch (error) {
+            console.error('Error logging in:', error);
+            alert('Terjadi kesalahan koneksi ke server.');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

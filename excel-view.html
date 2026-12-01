@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM-GAS ROGM - Lembar Kerja Excel (Luckysheet)</title>
+    
+    <!-- CSS Luckysheet via CDN -->
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/css/pluginsCss.css' />
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/plugins.css' />
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/css/luckysheet.css' />
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/assets/iconfont/iconfont.css' />
+    
+    
+    <!-- JS Luckysheet & Pustaka Ekspor Excel/PDF -->
+    <script src="https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/plugins/js/plugin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luckysheet@latest/dist/luckysheet.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/exceljs@4.3.0/dist/exceljs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+        .header-bar {
+            height: 45px;
+            background-color: #0d6efd;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+            box-sizing: border-box;
+        }
+        .header-title {
+            font-size: 16px;
+            margin: 0;
+            font-weight: bold;
+        }
+        .btn-action {
+            background-color: #ffffff;
+            color: #0d6efd;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            margin-left: 4px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-action:hover {
+            background-color: #e2e6ea;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #5c636a;
+        }
+        .btn-success {
+            background-color: #198754;
+            color: white;
+        }
+        .btn-success:hover {
+            background-color: #157347;
+        }
+        .btn-danger {
+            background-color: #dc3545;
+            color: white;
+        }
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+        }
+        #luckysheet-container {
+            width: 100%;
+            height: calc(100vh - 45px);
+            position: absolute;
+            top: 45px;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Bar Navigasi Atas -->
+    <div class="header-bar">
+        <h3 class="header-title">SIM-GAS ROGM — Data Penyaluran Gas</h3>
+        <div>
+            <a href="javascript:history.back()" class="btn-action btn-secondary">‹ Kembali</a>
+            <button class="btn-action" onclick="saveDataToAPI()">Simpan ke Server</button>
+            <button class="btn-action btn-success" onclick="exportToXLSX()">Ekspor .XLSX</button>
+            <button onclick="exportToPDF()" class="btn-action btn-danger">Ekspor .PDF</button>
+        </div>
+    </div>
+
+    <!-- Container Lembar Kerja Luckysheet -->
+    <div id="luckysheet-container"></div>
+
+    <script>
+        $(document).ready(function () {
+            luckysheet.create({
+                container: 'luckysheet-container',
+                title: 'Data Monitoring Gas ROGM',
+                lang: 'en',
+                showinfobar: false,
+                data: [{
+                    "name": "Monitoring Gas",
+                    "status": 1,
+                    "order": 0,
+                    "celldata": []
+                }]
+            });
+
+            loadDataFromAPI();
+        });
+
+        // Memuat Data dari API ke Lembar Kerja Excel (Tanpa Kolom Waktu Rekam)
+        function loadDataFromAPI() {
+            fetch('api_get_history.php')
+                .then(response => response.json())
+                .then(result => {
+                    if (result.status === 'success' && result.data) {
+                        let newCellData = [
+                            { r: 0, c: 0, v: { v: "No", bg: "#0d6efd", fc: "#ffffff", bl: 1 } },
+                            { r: 0, c: 1, v: { v: "ID Sensor", bg: "#0d6efd", fc: "#ffffff", bl: 1 } },
+                            { r: 0, c: 2, v: { v: "Nama Stasiun", bg: "#0d6efd", fc: "#ffffff", bl: 1 } },
+                            { r: 0, c: 3, v: { v: "Nilai Metrik (PPM)", bg: "#0d6efd", fc: "#ffffff", bl: 1 } }
+                        ];
+
+                        result.data.forEach((item, index) => {
+                            let rowIndex = index + 1;
+                            newCellData.push({ r: rowIndex, c: 0, v: index + 1 });
+                            newCellData.push({ r: rowIndex, c: 1, v: item.id });
+                            newCellData.push({ r: rowIndex, c: 2, v: item.station_name });
+                            newCellData.push({ r: rowIndex, c: 3, v: parseFloat(item.metric_value) });
+                        });
+
+                        luckysheet.destroy();
+                        luckysheet.create({
+                            container: 'luckysheet-container',
+                            title: 'Data Monitoring Gas ROGM',
+                            lang: 'en',
+                            showinfobar: false,
+                            data: [{
+                                "name": "Monitoring Gas",
+                                "status": 1,
+                                "order": 0,
+                                "celldata": newCellData
+                            }]
+                        });
+                    }
+                })
+                .catch(err => console.error('Detail Error:', err));
+        }
+
+        // Menyimpan / Memperbarui Data dari Excel kembali ke Tabel Database Utama
+        function saveDataToAPI() {
+            var sheetData = luckysheet.getluckysheetfile()[0].data;
+            
+            fetch('api_save_excel.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ sheet_data: sheetData })
+            })
+            .then(response => response.json())
+            .then(result => {
+                if (result.status === 'success') {
+                    alert('Data berhasil diperbarui dan disinkronkan ke Tabel Data!');
+                    window.location.href = 'data-table.html'; // Mengarahkan otomatis ke Tabel Data
+                } else {
+                    alert('Gagal menyimpan: ' + result.message);
+                }
+            })
+            .catch(err => {
+                console.error('Error:', err);
+                alert('Terjadi kesalahan saat menghubungi server.');
+            });
+        }
+
+        function exportToXLSX() {
+            var sheetData = luckysheet.getluckysheetfile()[0].data;
+            var workbook = new ExcelJS.Workbook();
+            var worksheet = workbook.addWorksheet('Monitoring Gas');
+
+            sheetData.forEach((row) => {
+                if (row) {
+                    var rowValues = [];
+                    row.forEach((cell, cIndex) => {
+                        rowValues[cIndex] = cell && cell.v ? cell.v : '';
+                    });
+                    worksheet.addRow(rowValues);
+                }
+            });
+
+            workbook.xlsx.writeBuffer().then(function (buffer) {
+                saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'Laporan_Monitoring_Gas.xlsx');
+            });
+        }
+
+        function exportToPDF() {
+            const element = document.getElementById('luckysheet-container');
+            const opt = {
+                margin:       0.5,
+                filename:     'SIM-GAS_ROGM_Report.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'in', format: 'a4', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>

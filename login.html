@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - GasGuard SIM-GAS ROGM</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="favicon.png?v=6">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card">
+    <!-- Kolom Kiri: Maskot & Ilustrasi -->
+    <div class="auth-left">
+      <div class="auth-mascot-wrap">
+        <img src="images/avatar_log_in-removebg-preview.png" alt="Maskot GasGuard" class="auth-mascot">
+      </div>
+      <div class="auth-left-text">
+        <h2>Selamat Datang Kembali!</h2>
+        <p>GasGuard siap membantu Anda mengelola data energi.</p>
+      </div>
+    </div>
+
+    <!-- Kolom Kanan: Form Input -->
+    <div class="auth-right">
+      <div class="brand-header">
+        <div class="brand-logo">
+          <span class="logo-icon">💧</span>
+          <div>
+            <strong>Gas<span>Guard</span></strong>
+            <small>SIM-GAS ROGM • Sistem Informasi Metrologi</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-form-header">
+        <h3>Log in Akun GasGuard Anda</h3>
+        <p>Masuk untuk memulai pemantauan operasional gas.</p>
+      </div>
+
+      <form action="dashboard.html" method="GET" class="auth-form">
+        <div class="form-group">
+          <label for="email">Alamat Email / ID Petugas</label>
+          <div class="input-wrap">
+            <span class="input-icon">✉️️</span>
+            <input type="text" id="email" name="email" placeholder="contoh: operator@rogn.co.id" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="label-row">
+            <label for="password">Kata Sandi</label>
+            <a href="#" class="forgot-link">Lupa kata sandi?</a>
+          </div>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="password" name="password" placeholder="Masukkan kata sandi" required>
+            <!-- Tombol Lihat/Sembunyi Password -->
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('password', this)">👁️</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth-submit">
+          Log In &rarr;
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        <p>Belum memiliki akun? <a href="register.html">Daftar di Sini &rarr;</a></p>
+        <a href="index.html" class="back-home">&larr; Kembali ke Beranda</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+  </script>
+</body>
+</html>

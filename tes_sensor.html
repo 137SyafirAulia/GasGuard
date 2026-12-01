@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Tes Simulasi Sensor</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h2>Simulasi Kirim Data Sensor Gas</h2>
+  
+  <!-- Form Kirim Data Normal -->
+  <form action="api_push_sensor.php" method="POST" style="margin-bottom: 15px;">
+    <input type="hidden" name="sensor_id" value="SNS-001">
+    <input type="hidden" name="metric_value" value="45.50">
+    <button type="submit" style="padding: 8px 16px; background: #22c55e; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Kirim Data Normal (45.50 PPM)
+    </button>
+  </form>
+
+  <!-- Form Kirim Data Bahaya -->
+  <form action="api_push_sensor.php" method="POST">
+    <input type="hidden" name="sensor_id" value="SNS-001">
+    <input type="hidden" name="metric_value" value="88.90">
+    <button type="submit" style="padding: 8px 16px; background: #ef4444; color: white; border: none; border-radius: 4px; cursor: pointer;">
+      Kirim Data Bahaya (88.90 PPM)
+    </button>
+  </form>
+</body>
+</html>
